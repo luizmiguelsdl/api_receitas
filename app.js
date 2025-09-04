@@ -10,6 +10,9 @@ app.use(cors({
     credentials:true
 }))
 
+//Tabelas
+import chefModel from "./src/models/chefModel.js"
+
 conn.sync().then(
     console.log('Banco de dados conectado')
 ).catch()
