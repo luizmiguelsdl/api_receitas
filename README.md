@@ -8,7 +8,7 @@
 [X] - Listagem de chefs (com paginação)
 [X] - Busca por chef específico
 [X] - Atualização de dados do chef
-[] - Remoção de chef
+[X] - Remoção de chef
 
 GET    /api/chefs           - Listar todos os chefs
 GET    /api/chefs/:id       - Buscar chef por ID
@@ -28,3 +28,35 @@ DELETE /api/chefs/:id       - Deletar chef
 }
 
 ### Sprint 2 
+
+## *Objetivo:* Implementar CRUD de receitas com relacionamento com chefs
+
+### Funcionalidades
+
+[] - Cadastro de receitas vinculadas a chefs
+[] - Listagem de receitas (com filtros e paginação)
+[] - Busca por receita específica
+[] - Atualização de dados da receita
+[] - Remoção de receita
+[X] - Relacionamento Many-to-Many com chefs
+
+GET    /api/receitas            - Listar todas as receitas
+GET    /api/receitas/:id        - Buscar receita por ID
+GET    /api/receitas?chef=:id   - Filtrar receitas por chef
+POST   /api/receitas            - Criar nova receita
+PUT    /api/receitas/:id        - Atualizar receita
+DELETE /api/receitas/:id        - Deletar receita
+
+{
+  "id": "string/number",
+  "titulo": "string",
+  "descricao": "string",
+  "ingredientes": "text",
+  "modoPreparo": "text",
+  "tempoPreparo": "number",
+  "porcoes": "number",
+  "dificuldade": "string",
+  "chefs": ["array of chef ids"],
+  "createdAt": "datetime",
+  "updatedAt": "datetime"
+}

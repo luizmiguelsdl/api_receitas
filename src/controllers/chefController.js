@@ -58,19 +58,18 @@ export const buscarTodosOsChefs = async (req,res) =>{
     const limit = parseInt(req.query.limit) || 10
     const page = parseInt(req.query.page) || 1
     const offset = (page -1) * limit
-    
     try {
-        const {chefs,count} = await chefModel.findAndCountAll({
-        page,
+        const chefs = await chefModel.findAndCountAll({
+        offset,
         limit,
-        offset
     })
-    const paginas = Math.ceil(count / limit)
+    const paginas = Math.ceil(chefs.count / limit)
     res.status(200).json({
-        totalChefs:count,
-        paginas:paginas,
+        totalChefs:chefs.count,
+        paginas,
         paginaAtual:page,
-        chefs:chefs
+        chefsPorPagina:limit,
+        chefs:chefs.rows
     })
     } catch (error) {
         console.log(error)

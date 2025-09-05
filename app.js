@@ -13,7 +13,7 @@ app.use(cors({
 }))
 
 //Tabelas
-import chefModel from "./src/models/chefModel.js"
+import "../api_controle_receitas/src/models/associations.js"
 //rotas
 import chefRoutes from "./src/routes/chefRoutes.js"
 
