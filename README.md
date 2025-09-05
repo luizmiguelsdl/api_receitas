@@ -4,10 +4,10 @@
 
 ### Funcionalidades
 
-[] - Cadastro de chefs
-[] - Listagem de chefs (com paginação)
-[] - Busca por chef específico
-[] - Atualização de dados do chef
+[X] - Cadastro de chefs
+[X] - Listagem de chefs (com paginação)
+[X] - Busca por chef específico
+[X] - Atualização de dados do chef
 [] - Remoção de chef
 
 GET    /api/chefs           - Listar todos os chefs
