@@ -16,6 +16,7 @@ app.use(cors({
 import "../api_controle_receitas/src/models/associations.js"
 //rotas
 import chefRoutes from "./src/routes/chefRoutes.js"
+import receitaRoutes from "./src/routes/receitaRoutes.js"
 
 //{force:true}
 conn.sync().then(
@@ -23,5 +24,6 @@ conn.sync().then(
 ).catch()
 
 app.use("/api/chefs",chefRoutes)
+app.use("/api/receitas",receitaRoutes)
 
 export default app;

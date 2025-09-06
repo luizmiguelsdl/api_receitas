@@ -33,11 +33,11 @@ DELETE /api/chefs/:id       - Deletar chef
 
 ### Funcionalidades
 
-[] - Cadastro de receitas vinculadas a chefs
-[] - Listagem de receitas (com filtros e paginação)
-[] - Busca por receita específica
-[] - Atualização de dados da receita
-[] - Remoção de receita
+[X] - Cadastro de receitas vinculadas a chefs
+[X] - Listagem de receitas (com filtros e paginação)
+[X] - Busca por receita específica
+[X] - Atualização de dados da receita
+[X] - Remoção de receita
 [X] - Relacionamento Many-to-Many com chefs
 
 GET    /api/receitas            - Listar todas as receitas
