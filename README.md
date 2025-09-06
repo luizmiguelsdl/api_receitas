@@ -1,6 +1,6 @@
 ### Sprint 1 - Módulo Chef
 
-## *Objetivo:* -Implementar CRUD completo para gerenciamento de chefs
+## *Objetivo:* - Implementar CRUD completo para gerenciamento de chefs
 
 ### Funcionalidades
 
@@ -29,7 +29,7 @@ DELETE /api/chefs/:id       - Deletar chef
 
 ### Sprint 2 
 
-## *Objetivo:* Implementar CRUD de receitas com relacionamento com chefs
+## *Objetivo:* - Implementar CRUD de receitas com relacionamento com chefs
 
 ### Funcionalidades
 
@@ -59,4 +59,26 @@ DELETE /api/receitas/:id        - Deletar receita
   "chefs": ["array of chef ids"],
   "createdAt": "datetime",
   "updatedAt": "datetime"
+}
+
+## Sprint 3 - Upload de Imagens
+
+## **Objetivo:** - Implementar sistema de upload e armazenamento local de imagens
+
+### Funcionalidades
+
+[] - Upload de fotos de receitas
+[] - Armazenamento em pasta local
+[] - Servir imagens estaticamente
+[] - Validação de tipos de arquivo
+[] - Compressão/redimensionamento de imagens
+
+POST   /api/receitas/:id/imagem - Upload de imagem para receita
+GET    /uploads/receitas/:filename - Servir imagem estática
+DELETE /api/receitas/:id/imagem - Remover imagem da receita
+
+{
+  *// ... campos anteriores*
+  "imagemPrato": "string (filename)",
+  "imagemUrl": "string (full path)"
 }
