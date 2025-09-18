@@ -1,24 +1,24 @@
 import multer from "multer";
-import { request } from "node:http";
-import path from 'node:path'
-import { fileURLToPath } from "node:url";
+import path from "path"
+import { fileURLToPath } from "url";
 
 const __filename = fileURLToPath(import.meta.url)
 const __dirname = path.dirname(__filename)
 
-//local para para armazenar imagens 
+export const imageStorage = multer.diskStorage({
+    destination:(req,file,cb) =>{
+        let folder = ""
 
-const imageStorage = multer.diskStorage({
-    destination:(request,file,cb)=>{
-        let folder = ''
-        if (request.baseUrl.includes('receitas')) {
-            folder = 'receita'
+        if (req.baseUrl.includes("receita")) {
+            folder = "receita"
         }
-        cb(null,path.join(__dirname,`../..public${folder}`))
+
+        cb(null,path.join(__dirname,`../public/${folder}`))
     },
-    filename:(request,file,cb)=>{
-        const uniqueSuffix = Date.now() + '-' + Math.round(Math.random() * 1E9)
+    filename:(req,file,cb) =>{
+        const uniqueSuffix = Date.now() + "-" + Math.round(Math.random() * 1e9)
         const fileExtension = path.extname(file.originalname)
+
         cb(null,file.fieldname + "-" + uniqueSuffix + fileExtension)
     }
 })

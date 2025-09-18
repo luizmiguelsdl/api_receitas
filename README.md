@@ -67,11 +67,11 @@ DELETE /api/receitas/:id        - Deletar receita
 
 ### Funcionalidades
 
-[] - Upload de fotos de receitas
-[] - Armazenamento em pasta local
-[] - Servir imagens estaticamente
-[] - Validação de tipos de arquivo
-[] - Compressão/redimensionamento de imagens
+[X] - Upload de fotos de receitas
+[X] - Armazenamento em pasta local
+[X] - Servir imagens estaticamente
+[X] - Validação de tipos de arquivo
+[X] - Compressão/redimensionamento de imagens
 
 POST   /api/receitas/:id/imagem - Upload de imagem para receita
 GET    /uploads/receitas/:filename - Servir imagem estática
@@ -82,3 +82,5 @@ DELETE /api/receitas/:id/imagem - Remover imagem da receita
   "imagemPrato": "string (filename)",
   "imagemUrl": "string (full path)"
 }
+
+

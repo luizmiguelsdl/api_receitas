@@ -36,6 +36,14 @@ export const receitaModel = conn.define(
         dificuldade:{
             type:DataTypes.STRING,
             allowNull:false
+        },
+        imagemPrato:{
+            type:DataTypes.STRING,
+            defaultValue:'fileName.png'
+        },
+        imagemUrl:{
+            type:DataTypes.STRING,
+            defaultValue:'caminhoImagem'
         }
     },
     {

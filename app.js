@@ -2,15 +2,23 @@ import express from "express"
 import cors from "cors"
 import { conn } from "./conn.js"
 
+import path from "node:path"
+import { fileURLToPath } from "node:url"
+
 const app = express()
 
-app.use(express.json())
+const __filename = fileURLToPath(import.meta.url)
+const __dirname = path.dirname(__filename)
 
 app.use(cors({
     origin:"*",
     methods:["GET","POST","PUT","DELETE"],
     credentials:true
 }))
+
+app.use(express.json())
+app.use(express.urlencoded({extended:true}))
+app.use("/public",express.static(path.join(__dirname, '../public')))
 
 //Tabelas
 import "../api_controle_receitas/src/models/associations.js"
