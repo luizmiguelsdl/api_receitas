@@ -1,6 +1,9 @@
 import express from "express"
 import cors from "cors"
 import { conn } from "./conn.js"
+import dotenv from "dotenv"
+
+dotenv.config()
 
 import path from "node:path"
 import { fileURLToPath } from "node:url"
@@ -26,6 +29,7 @@ import "../api_controle_receitas/src/models/associations.js"
 import chefRoutes from "./src/routes/chefRoutes.js"
 import receitaRoutes from "./src/routes/receitaRoutes.js"
 import usuarioRoutes from "./src/routes/usuarioRoutes.js"
+import autenticacaoRoutes from "./src/routes/autenticacaoRoutes.js"
 
 //{force:true}
 conn.sync().then(
@@ -35,5 +39,6 @@ conn.sync().then(
 app.use("/api/chefs",chefRoutes)
 app.use("/api/receitas",receitaRoutes)
 app.use("/api/usuarios",usuarioRoutes)
+app.use("/api/auth",autenticacaoRoutes)
 
 export default app;
