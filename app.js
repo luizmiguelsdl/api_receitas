@@ -25,6 +25,7 @@ import "../api_controle_receitas/src/models/associations.js"
 //rotas
 import chefRoutes from "./src/routes/chefRoutes.js"
 import receitaRoutes from "./src/routes/receitaRoutes.js"
+import usuarioRoutes from "./src/routes/usuarioRoutes.js"
 
 //{force:true}
 conn.sync().then(
@@ -33,5 +34,6 @@ conn.sync().then(
 
 app.use("/api/chefs",chefRoutes)
 app.use("/api/receitas",receitaRoutes)
+app.use("/api/usuarios",usuarioRoutes)
 
 export default app;

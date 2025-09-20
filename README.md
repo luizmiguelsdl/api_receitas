@@ -61,7 +61,7 @@ DELETE /api/receitas/:id        - Deletar receita
   "updatedAt": "datetime"
 }
 
-## Sprint 3 - Upload de Imagens
+### Sprint 3 - Upload de Imagens
 
 ## **Objetivo:** - Implementar sistema de upload e armazenamento local de imagens
 
@@ -84,3 +84,33 @@ DELETE /api/receitas/:id/imagem - Remover imagem da receita
 }
 
 
+### Sprint 4 - Módulo de Usuários 
+
+## **Objetivo:** - Implementar sistema de usuários com perfis
+
+### Funcionalidades
+
+[X] - Cadastro de usuários
+[X] - Perfil de usuário
+[X] - Atualização de dados
+[X] - Hash de senhas
+[X] - Validações de email único
+[X] - Buscar usuário por ID
+
+POST   /api/usuarios/registro  - Registrar novo usuário
+GET    /api/usuarios/perfil    - Buscar perfil do usuário logado
+PUT    /api/usuarios/perfil    - Atualizar perfil
+GET    /api/usuarios/:id       - Buscar usuário por ID (público)
+
+{
+  "id": "string/number",
+  "nome": "string",
+  "email": "string",
+  "senha": "string (hashed)",
+  "telefone": "string",
+  "endereco": "string",
+  "tipoUsuario": "enum (comum, admin)",
+  "ativo": "boolean",
+  "createdAt": "datetime",
+  "updatedAt": "datetime"
+}
