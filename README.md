@@ -114,3 +114,68 @@ GET    /api/usuarios/:id       - Buscar usuário por ID (público)
   "createdAt": "datetime",
   "updatedAt": "datetime"
 }
+
+### Sprint 5 - Autenticação JWT
+
+## **Objetivo:** - Implementar sistema completo de autenticação
+
+### Funcionalidades
+
+[] - Login com JWT
+[] - Logout (blacklist de tokens)
+[] - Middleware de autenticação
+[] - Refresh token
+[] - Verificação de permissões
+
+POST   /api/auth/login         - Fazer login
+POST   /api/auth/logout        - Fazer logout
+POST   /api/auth/refresh       - Renovar token
+GET    /api/auth/verificar     - Verificar token válido
+
+{
+  "success": true,
+  "data": {
+    "user": {
+      "id": "string",
+      "nome": "string",
+      "email": "string",
+      "tipoUsuario": "string"
+    },
+    "accessToken": "string",
+    "refreshToken": "string",
+    "expiresIn": "number"
+  }
+}
+
+### Sprint 6 - Módulo Favoritas 
+
+## **Objetivo:** - Sistema para usuários salvarem receitas favoritas
+
+### Funcionalidades
+
+[X] - Adicionar receita aos favoritos
+[X] - Remover receita dos favoritos
+[X] - Listar receitas favoritas por usuário
+[X] - Controle de receitas únicas por usuário
+[X] - Histórico de receitas favoritadas
+[X] - Contagem de favoritos por receita
+
+POST   /api/favoritas           - Adicionar receita aos favoritos
+DELETE /api/favoritas/:id       - Remover receita dos favoritos
+GET    /api/favoritas           - Listar favoritas do usuário
+GET    /api/favoritas/:id       - Detalhes da receita favorita
+GET    /api/admin/favoritas     - Listar todas (admin)
+
+{
+  "id": "string/number",
+  "usuarioId": "string/number",
+  "receitaId": "string/number",
+  "dataAdicionada": "datetime",
+  "categoria": "string",
+  "observacoes": "string",
+  "prioridade": "enum (baixa, media, alta)",
+  "tentativasPreparo": "number",
+  "createdAt": "datetime",
+  "updatedAt": "datetime"
+}
+

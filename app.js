@@ -30,6 +30,7 @@ import chefRoutes from "./src/routes/chefRoutes.js"
 import receitaRoutes from "./src/routes/receitaRoutes.js"
 import usuarioRoutes from "./src/routes/usuarioRoutes.js"
 import autenticacaoRoutes from "./src/routes/autenticacaoRoutes.js"
+import favoritasRoutes from "./src/routes/favoritasRoutes.js"
 
 //{force:true}
 conn.sync().then(
@@ -40,5 +41,6 @@ app.use("/api/chefs",chefRoutes)
 app.use("/api/receitas",receitaRoutes)
 app.use("/api/usuarios",usuarioRoutes)
 app.use("/api/auth",autenticacaoRoutes)
+app.use("/api/favoritas",favoritasRoutes)
 
 export default app;

@@ -1,7 +1,6 @@
 import usuarioModel from "../models/usuarioModel.js";
 import jwt from "jsonwebtoken"
 import { addListBlack } from "../../token.js";
-import { json } from "sequelize";
 
 const ACCESS_TOKEN_EXPIRES = 15 * 60
 const REFRESH_TOKEN_EXPIRES = 7 * 24 * 60 * 60
